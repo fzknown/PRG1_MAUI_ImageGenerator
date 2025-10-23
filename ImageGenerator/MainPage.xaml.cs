@@ -14,12 +14,14 @@ public partial class MainPage : ContentPage
     {
         public string Name { get; set; }
         public string Description { get; set; }
+        public Queue<string> Comments { get; set; } = new();
+
     }
 
     private List<ImageItem> ImageList = new()
     {
         new ImageItem { Name="image1", Description="Två höga bergstoppar med granträd i förgrunden vid solnedgång" },
-        new ImageItem { Name="image2", Description="Vatten som forsar över stora stenar i en grönskande miljö" },
+        new ImageItem { Name="image2", Description="En samling får som står tätt tillsammans" },
         new ImageItem { Name="image3", Description="Ett hus vid en spegelblank fjord med snötäckta berg i bakgrunden" },
         new ImageItem { Name="image4", Description="Blommande träd med rosa blommor i närbild" },
         new ImageItem { Name="image5", Description="Solnedgång över palmer och en solig strand" },
@@ -56,6 +58,7 @@ public partial class MainPage : ContentPage
 
         _isFavorite = FavoriteStack.Contains(currentItem);
         UpdateFavoriteButton();
+        UpdateCommentView();
     }
 
     private string GetImageFileEnding(string imageKey)
@@ -93,6 +96,29 @@ public partial class MainPage : ContentPage
 
         UpdateFavoriteButton();
     }
+
+    private const int MaxComments = 3;
+
+    private void OnSaveCommentClicked(object sender, EventArgs e)
+    {
+        if (currentItem == null || string.IsNullOrWhiteSpace(CommentEntry.Text))
+            return;
+
+        currentItem.Comments.Enqueue(CommentEntry.Text);
+
+        // Begränsa antal visade
+        while (currentItem.Comments.Count > MaxComments)
+            currentItem.Comments.Dequeue();
+
+        CommentEntry.Text = "";
+        UpdateCommentView();
+    }
+
+    private void UpdateCommentView()
+    {
+        CommentListLabel.Text = string.Join("\n", currentItem.Comments);
+    }
+
 
     private void UpdateFavoriteButton()
     {

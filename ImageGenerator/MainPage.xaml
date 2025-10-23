@@ -24,6 +24,20 @@
                 </ImageButton.Source>
             </ImageButton>
 
+            <Entry x:Name="CommentEntry"
+                   Placeholder="Skriv en kommentar..."
+                   FontSize="14" />
+
+            <Button Text="Spara kommentar"
+                    Clicked="OnSaveCommentClicked"
+                    HorizontalOptions="Center"
+                    FontSize="14" />
+
+            <Label x:Name="CommentListLabel"
+                   FontSize="12"
+                   TextColor="Gray" />
+
+
             <Button Text="Ny bild"
                     Clicked="ImageOnClicked"
                     HorizontalOptions="Fill" />
