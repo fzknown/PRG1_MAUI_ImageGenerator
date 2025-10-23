@@ -106,7 +106,6 @@ public partial class MainPage : ContentPage
 
         currentItem.Comments.Enqueue(CommentEntry.Text);
 
-        // Begränsa antal visade
         while (currentItem.Comments.Count > MaxComments)
             currentItem.Comments.Dequeue();
 

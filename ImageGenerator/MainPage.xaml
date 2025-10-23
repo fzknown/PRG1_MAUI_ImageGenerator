@@ -3,44 +3,53 @@
              x:Class="ImageGenerator.MainPage">
 
     <ScrollView>
-        <VerticalStackLayout Padding="30,0" Spacing="25">
+        <VerticalStackLayout Padding="20" Spacing="20">
 
-            <Label Text="Image Gallery" FontSize="26" Style="{StaticResource Headline}" />
+            <Label Text="Image Generator" 
+                   FontSize="28" 
+                   HorizontalOptions="Center" 
+                   FontAttributes="Bold" />
 
-            <Image x:Name="ShowGallery" HeightRequest="240" Aspect="AspectFit" />
+            <Image x:Name="ShowGallery" 
+                   HeightRequest="250" 
+                   Aspect="AspectFit" />
 
-            <Label x:Name="ImageText" Style="{StaticResource Headline}" />
+            <Label x:Name="ImageText" 
+                   FontSize="16" 
+                   LineBreakMode="WordWrap" 
+                   HorizontalOptions="Center" />
 
-            <ImageButton x:Name="FavoriteButton"
-                         WidthRequest="40"
-                         HeightRequest="40"
-                         BackgroundColor="Transparent"
-                         Clicked="OnFavoriteClicked">
-                <ImageButton.Source>
-                    <FontImageSource Glyph="&#xE87E;"
-                                     FontFamily="MaterialIcons"
-                                     Size="32"
-                                     Color="Gray"/>
-                </ImageButton.Source>
-            </ImageButton>
-
-            <Entry x:Name="CommentEntry"
-                   Placeholder="Skriv en kommentar..."
-                   FontSize="14" />
-
-            <Button Text="Spara kommentar"
-                    Clicked="OnSaveCommentClicked"
-                    HorizontalOptions="Center"
-                    FontSize="14" />
-
-            <Label x:Name="CommentListLabel"
-                   FontSize="12"
-                   TextColor="Gray" />
-
-
-            <Button Text="Ny bild"
+            <Button Text="Generera ny bild"
                     Clicked="ImageOnClicked"
-                    HorizontalOptions="Fill" />
+                    HorizontalOptions="Center"
+                    FontSize="16"
+                    Padding="10"/>
+
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+
+                <ImageButton x:Name="FavoriteButton"
+                             WidthRequest="50"
+                             HeightRequest="50"
+                             BackgroundColor="Transparent"
+                             Clicked="OnFavoriteClicked"/>
+
+                <HorizontalStackLayout Spacing="10">
+                    <Entry x:Name="CommentEntry"
+                           Placeholder="Skriv en kommentar..."
+                           WidthRequest="200"
+                           FontSize="14" />
+
+                    <Button Text="Lägg till"
+                            Clicked="OnSaveCommentClicked"
+                            FontSize="14"/>
+                </HorizontalStackLayout>
+
+                <Label x:Name="CommentListLabel"
+                       FontSize="12"
+                       TextColor="Gray"
+                       LineBreakMode="WordWrap"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
